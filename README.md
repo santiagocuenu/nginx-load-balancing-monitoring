@@ -1,4 +1,4 @@
-# Balanceo de carga con Nginx y monitoreo con Prometheus y Grafana
+# nginx-load-balancing-monitoring
 
 ![Docker Compose](https://img.shields.io/badge/Docker_Compose-8_contenedores-2496ED?logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-1.27.5-009639?logo=nginx&logoColor=white)
@@ -11,9 +11,6 @@ Infraestructura en contenedores Docker: **Nginx** como proxy inverso y balancead
 delante de **3 backends** Flask, con monitoreo de **Prometheus**, **Grafana**,
 **nginx-prometheus-exporter** y **cAdvisor**, y pruebas de carga con **Artillery**.
 
-Proyecto final de **Sistemas Operativos** – Universidad Autónoma de Occidente (UAO).
-
-**Integrantes:** Sara Martínez Arboleda, Santiago Cuenú Alomia y Gabriela Ortega Medina
 
 ## Aspectos destacados
 
@@ -266,7 +263,7 @@ por encima de eso las peticiones hacen cola y superan el timeout de 10 s.
 docker compose down        # detiene y elimina los contenedores; CONSERVA los datos
 ```
 
-> ⚠️ **No usar `docker compose down -v`**: la `-v` borra los volúmenes `prometheus_data` y
+>  **No usar `docker compose down -v`**: la `-v` borra los volúmenes `prometheus_data` y
 > `grafana_data`, es decir, todo el historial de métricas y **los dashboards de Grafana**.
 
 ---
