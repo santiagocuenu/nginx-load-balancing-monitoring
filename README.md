@@ -220,7 +220,7 @@ por backend, memoria por contenedor y CPU por contenedor. Las consultas PromQL y
 están en [`docs/fase5-grafana.md`](docs/fase5-grafana.md), y el paso a paso en
 [`docs/notas/guia-dashboard-grafana.md`](docs/notas/guia-dashboard-grafana.md).
 
-<!-- ![Dashboard de Grafana durante una prueba de carga](docs/images/dashboard-grafana.png) -->
+![Dashboard de Grafana durante una prueba de carga (9 de noviembre de 2026, 16:10–16:20)](docs/images/dashboard-grafana.png)
 
 ## Ejecutar las pruebas de carga
 
