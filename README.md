@@ -1,10 +1,46 @@
-# Proyecto final – Sistemas Operativos (UAO)
+# Balanceo de carga con Nginx y monitoreo con Prometheus y Grafana
+
+![Docker Compose](https://img.shields.io/badge/Docker_Compose-8_contenedores-2496ED?logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-1.27.5-009639?logo=nginx&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-Gunicorn-000000?logo=flask&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-3.15.1-E6522C?logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-13.2.4-F46800?logo=grafana&logoColor=white)
+![Artillery](https://img.shields.io/badge/Artillery-2.0.34-CA2B2B)
 
 Infraestructura en contenedores Docker: **Nginx** como proxy inverso y balanceador de carga
 delante de **3 backends** Flask, con monitoreo de **Prometheus**, **Grafana**,
 **nginx-prometheus-exporter** y **cAdvisor**, y pruebas de carga con **Artillery**.
 
+Proyecto final de **Sistemas Operativos** – Universidad Autónoma de Occidente (UAO).
+
 **Integrantes:** Sara Martínez Arboleda, Santiago Cuenú Alomia y Gabriela Ortega Medina
+
+## Aspectos destacados
+
+- **Balanceo Round Robin** entre 3 réplicas de la misma imagen, con reparto exacto 4 / 4 / 4
+  gracias a la zona de memoria compartida del `upstream` de Nginx.
+- **Backends aislados:** no publican puertos; solo se llega a ellos a través de Nginx.
+- **Tolerancia a fallos:** al detener un backend, todas las peticiones siguen respondiendo 200.
+- **Observabilidad completa:** métricas propias de la aplicación (peticiones y latencia), de
+  Nginx (`stub_status`) y de cada contenedor (cAdvisor), recolectadas cada 5 s por Prometheus.
+- **Pruebas de carga medidas:** hasta 120 peticiones/s sin errores y un análisis de saturación
+  con el cálculo teórico de capacidad (48 peticiones/s con `/slow`).
+- **Reproducible:** todas las imágenes con versión fija y persistencia en volúmenes con nombre.
+
+## Contenido
+
+- [Arquitectura](#arquitectura)
+- [Estructura del repositorio](#estructura-del-repositorio)
+- [Requisitos previos](#requisitos-previos)
+- [Levantar la infraestructura](#levantar-la-infraestructura)
+- [URLs de acceso](#urls-de-acceso-desde-el-navegador-del-host)
+- [Verificar el balanceo de carga](#verificar-el-balanceo-de-carga)
+- [Verificar el monitoreo](#verificar-el-monitoreo)
+- [Dashboard de Grafana](#dashboard-de-grafana)
+- [Ejecutar las pruebas de carga](#ejecutar-las-pruebas-de-carga)
+- [Detener la infraestructura](#detener-la-infraestructura)
+- [Solución de problemas](#solución-de-problemas)
+- [Contribución individual](#contribución-individual)
 
 ---
 
@@ -47,12 +83,16 @@ flowchart LR
 ## Estructura del repositorio
 
 ```
-backend/         app.py, requirements.txt, Dockerfile, .dockerignore
-nginx/           nginx.conf (proxy inverso, balanceo y stub_status)
-prometheus/      prometheus.yml (targets a monitorear)
-grafana/         provisioning/datasources/prometheus.yml (conexión a Prometheus)
-loadtest/        escenarios de Artillery
-docs/            apuntes de cada fase, resultados de las pruebas de carga
+backend/           app.py, requirements.txt, Dockerfile, .dockerignore
+nginx/             nginx.conf (proxy inverso, balanceo y stub_status)
+prometheus/        prometheus.yml (targets a monitorear)
+grafana/           provisioning/datasources/prometheus.yml (conexión a Prometheus)
+loadtest/          escenarios de Artillery
+docs/
+  fase0..fase6     apuntes de cada fase: qué se hizo, por qué, cómo se verificó, problemas
+  resultados/      salidas de Artillery (.txt y .json) y horarios de las pruebas
+  images/          capturas del proyecto (dashboard de Grafana)
+  notas/           documentación interna del equipo (guía del informe y del dashboard)
 docker-compose.yml
 ```
 
@@ -76,11 +116,14 @@ docker-compose.yml
 
 ## Levantar la infraestructura
 
-Desde la raíz del repositorio:
-
 ```bash
+git clone https://github.com/santiagocuenu/nginx-load-balancing-monitoring.git
+cd nginx-load-balancing-monitoring
 docker compose up -d --build
 ```
+
+El proyecto de Compose se llama siempre `proyecto-final` (línea `name:` del
+`docker-compose.yml`), sin importar el nombre de la carpeta donde se clone.
 
 La primera vez tarda unos minutos (descarga las imágenes y construye el backend). Nginx espera a
 que los 3 backends estén `healthy` antes de arrancar. Comprobar el estado:
@@ -172,6 +215,16 @@ docker compose logs --tail 12 nginx
   ```
 - Las consultas de los paneles de Grafana están en [`docs/fase5-grafana.md`](docs/fase5-grafana.md).
 
+## Dashboard de Grafana
+
+La fuente de datos Prometheus se crea sola al arrancar (*provisioning*). El dashboard se arma
+en la interfaz de Grafana con cuatro paneles: peticiones por segundo por backend, latencia p95
+por backend, memoria por contenedor y CPU por contenedor. Las consultas PromQL y su explicación
+están en [`docs/fase5-grafana.md`](docs/fase5-grafana.md), y el paso a paso en
+[`docs/notas/guia-dashboard-grafana.md`](docs/notas/guia-dashboard-grafana.md).
+
+<!-- ![Dashboard de Grafana durante una prueba de carga](docs/images/dashboard-grafana.png) -->
+
 ## Ejecutar las pruebas de carga
 
 Se ejecutan **desde el host** (no desde un contenedor) contra `http://localhost:8080`:
@@ -239,3 +292,12 @@ el socket de containerd de esa máquina virtual. Con eso se obtienen CPU, memori
 disco por contenedor. El espacio en disco ocupado por cada contenedor no está disponible con el
 almacén de imágenes de containerd de Docker Desktop. Explicación completa en
 [`docs/fase4-monitoreo.md`](docs/fase4-monitoreo.md).
+
+---
+
+## Contribución individual
+
+**Santiago Cuenú Alomia:** autor de los 13 commits del repositorio, que incluyen el
+`docker-compose.yml`, el backend Flask con métricas de Prometheus, la configuración de Nginx
+(balanceo y `stub_status`), el stack de monitoreo (Prometheus, nginx-exporter, cAdvisor y
+Grafana), los escenarios de carga de Artillery con sus resultados y la documentación por fases.

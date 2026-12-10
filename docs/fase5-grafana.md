@@ -3,7 +3,7 @@
 Fecha: 9 de noviembre de 2026
 
 > **Guía clic por clic** para que el equipo arme el dashboard a mano:
-> [`guia-dashboard-grafana.md`](guia-dashboard-grafana.md). Las consultas de abajo ya están probadas.
+> [`notas/guia-dashboard-grafana.md`](notas/guia-dashboard-grafana.md). Las consultas de abajo ya están probadas.
 
 ## Qué se hizo
 

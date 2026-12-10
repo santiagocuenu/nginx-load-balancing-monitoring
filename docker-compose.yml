@@ -8,6 +8,13 @@
 # Prometheus y Grafana (monitoreo).
 # =============================================================================
 
+# Nombre fijo del proyecto de Compose. Sin esta línea, Compose usaría el nombre
+# de la carpeta donde se clonó el repositorio, y cambiarían los nombres de los
+# contenedores y volúmenes (proyecto-final-app1-1, proyecto-final_grafana_data…)
+# y la etiqueta container_label_com_docker_compose_project que filtran las
+# consultas de cAdvisor en Grafana.
+name: proyecto-final
+
 services:
 
   # ---------------------------------------------------------------------------

@@ -132,11 +132,14 @@ Para cada uno de los 4 paneles de la tabla de abajo:
 El dashboard vive en el volumen `grafana_data`. Para tener una copia en el repositorio:
 
 1. Abran el dashboard → **Export** (o el ícono de compartir) → **Export as JSON** (o **Export as code**).
-2. **Download file** y guárdenlo como `docs/dashboard-grafana.json`.
+2. **Download file** y guárdenlo como `grafana/dashboard-grafana.json`.
 3. Hagan commit de ese archivo.
+4. Guarden también una captura del dashboard como `docs/images/dashboard-grafana.png`
+   y quiten el comentario `<!-- -->` de la línea de la imagen en la sección
+   "Dashboard de Grafana" del `README.md` para que se muestre.
 
 ⚠️ Nunca usen `docker compose down -v`: borra el volumen y con él el dashboard.
 
 ## Qué significa cada consulta (para explicarlo en el video)
 
-Ver la sección "Por qué estas consultas" de [`fase5-grafana.md`](fase5-grafana.md).
+Ver la sección "Por qué estas consultas" de [`fase5-grafana.md`](../fase5-grafana.md).

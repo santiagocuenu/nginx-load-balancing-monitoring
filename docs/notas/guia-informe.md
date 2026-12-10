@@ -1,7 +1,8 @@
 # Guía para armar el informe (máximo 10 páginas)
 
 Este archivo relaciona cada sección **obligatoria** del informe (según
-`Proyecto_final.pdf`) con los apuntes de `docs/` que tienen la información y las pruebas.
+`Proyecto_final.pdf`) con los apuntes de `docs/` (las rutas `faseN-*.md` y `resultados/` de
+abajo están en `docs/`, un nivel arriba de esta carpeta) que tienen la información y las pruebas.
 El informe lo redacta el equipo, con sus palabras y sus capturas.
 
 ## Datos obligatorios de la portada
