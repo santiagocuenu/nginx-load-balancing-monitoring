@@ -217,7 +217,7 @@ docker compose logs --tail 12 nginx
 
 La fuente de datos Prometheus se crea sola al arrancar (*provisioning*). El dashboard se arma
 en la interfaz de Grafana con cuatro paneles: peticiones por segundo por backend, latencia p95
-por backend, memoria por contenedor y CPU por contenedor. Las consultas PromQL y su explicación
+por backend y ruta, memoria por contenedor y CPU por contenedor. Las consultas PromQL y su explicación
 están en [`docs/fase5-grafana.md`](docs/fase5-grafana.md), y el paso a paso en
 [`docs/notas/guia-dashboard-grafana.md`](docs/notas/guia-dashboard-grafana.md).
 
@@ -226,6 +226,26 @@ La configuración exportada del dashboard está en
 instalación: en Grafana, **Dashboards → New → Import** y subir ese archivo.
 
 ![Dashboard de Grafana durante una prueba de carga (9 de noviembre de 2026, 16:10–16:20)](docs/images/dashboard-grafana.png)
+
+### ¿Por qué en la captura el servidor 3 se ve más lento?
+
+En el gráfico de latencia (arriba a la derecha), el servidor 3 aparece tardando unos 400 ms,
+mientras que los otros dos casi no tardan. **El servidor 3 no tiene ninguna falla.**
+
+Nginx reparte las visitas por turnos: una al servidor 1, la siguiente al 2, la siguiente al 3, y
+vuelve a empezar. En las pruebas se mezclan visitas normales, que se responden al instante, con
+visitas "lentas" que a propósito tardan casi medio segundo. Lo más probable es que, en esa
+prueba, las visitas lentas llegaran siempre en la misma posición de la fila, y por eso todas le
+tocaron al servidor 3.
+
+Es como repartir cartas entre tres personas: si cada tercera carta es un as, todos los ases le
+tocan a la misma persona, aunque el reparto sea justo.
+
+Lo comprobamos repitiendo el experimento. Cuando las visitas lentas siguen un orden fijo, todas
+caen en el mismo servidor. Cuando llegan en desorden, los tres servidores se reparten el trabajo
+de forma pareja. Para que no se preste a confusión, el dashboard guardado en
+[`grafana/dashboard-grafana.json`](grafana/dashboard-grafana.json) ahora muestra en líneas
+separadas las visitas normales (`/`) y las lentas (`/slow`).
 
 ## Ejecutar las pruebas de carga
 

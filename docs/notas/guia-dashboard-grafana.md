@@ -69,9 +69,9 @@ Para cada uno de los 4 paneles de la tabla de abajo:
 **Panel 2. Latencia**
 | Campo | Valor |
 |---|---|
-| Título | `Latencia p95 por backend` |
-| Consulta | `histogram_quantile(0.95, sum by (le, servidor) (rate(http_request_duration_seconds_bucket[1m]))) * 1000` |
-| Leyenda (Custom) | `{{servidor}}` |
+| Título | `Latencia p95 por backend y ruta` |
+| Consulta | `histogram_quantile(0.95, sum by (le, servidor, ruta) (rate(http_request_duration_seconds_bucket[1m]))) * 1000` |
+| Leyenda (Custom) | `{{servidor}} {{ruta}}` |
 | Unidad | **milliseconds (ms)** (en la categoría *Time*) |
 
 **Panel 3. Memoria**
