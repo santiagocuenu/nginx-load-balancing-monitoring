@@ -319,7 +319,7 @@ almacén de imágenes de containerd de Docker Desktop. Explicación completa en
 
 ## Contribución individual
 
-**Santiago Cuenú Alomia:** autor de los 13 commits del repositorio, que incluyen el
+**Santiago Cuenú Alomia:** autor de los 18 commits del repositorio, que incluyen el
 `docker-compose.yml`, el backend Flask con métricas de Prometheus, la configuración de Nginx
 (balanceo y `stub_status`), el stack de monitoreo (Prometheus, nginx-exporter, cAdvisor y
 Grafana), los escenarios de carga de Artillery con sus resultados y la documentación por fases.
