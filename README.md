@@ -84,6 +84,7 @@ backend/           app.py, requirements.txt, Dockerfile, .dockerignore
 nginx/             nginx.conf (proxy inverso, balanceo y stub_status)
 prometheus/        prometheus.yml (targets a monitorear)
 grafana/           provisioning/datasources/prometheus.yml (conexión a Prometheus)
+                   dashboard-grafana.json (exportación del dashboard)
 loadtest/          escenarios de Artillery
 docs/
   fase0..fase6     apuntes de cada fase: qué se hizo, por qué, cómo se verificó, problemas
@@ -219,6 +220,10 @@ en la interfaz de Grafana con cuatro paneles: peticiones por segundo por backend
 por backend, memoria por contenedor y CPU por contenedor. Las consultas PromQL y su explicación
 están en [`docs/fase5-grafana.md`](docs/fase5-grafana.md), y el paso a paso en
 [`docs/notas/guia-dashboard-grafana.md`](docs/notas/guia-dashboard-grafana.md).
+
+La configuración exportada del dashboard está en
+[`grafana/dashboard-grafana.json`](grafana/dashboard-grafana.json). Para cargarlo en otra
+instalación: en Grafana, **Dashboards → New → Import** y subir ese archivo.
 
 ![Dashboard de Grafana durante una prueba de carga (9 de noviembre de 2026, 16:10–16:20)](docs/images/dashboard-grafana.png)
 
